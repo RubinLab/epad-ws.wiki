@@ -1,1 +1,1 @@
-Welcome to the epad-plugins wiki!
+Welcome to the ePad wiki!
