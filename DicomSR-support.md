@@ -1,0 +1,1 @@
+We use DCMQI library as a mediator to write and read the DicomSR files. Not all the properties of the aim can be saved in DicomSR yet.

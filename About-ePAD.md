@@ -1,0 +1,1 @@
+ePAD is a freely available quantitative imaging informatics platform, developed by the [Rubin Lab](https://rubinlab.stanford.edu/) at Stanford Medicine Radiology at Stanford University. Thanks to its plug-in architecture, ePAD can be used to support a wide range of imaging-based projects.
