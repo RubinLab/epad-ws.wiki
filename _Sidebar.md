@@ -7,12 +7,14 @@
 * [[Command line tools]]
 
 **How it works**
+* [[Automated processes]]
 * [[PNG generation]]
-* [[Segmentation object generation]]
 * [[Nightly tasks]]
 * [[Uploads]]
+* [[Segmentation object generation]]
 * [[Red flags]]
-* [[Automated processes]]
+* [[Aimapi UID Generation]]
+
 
 **Configuration**
 * [[Configuring your ePAD server]]

@@ -38,7 +38,7 @@ Runs infinitely.
 
 At 1 am every night:
 
-* Runs ImageCheckTask if it is not disabled by DISABLE_IMAGECHECK configuration
+* Runs [ImageCheckTask's verify image generation](Nightly tasks#verifyimagegeneration) if it is not disabled by DISABLE_IMAGECHECK configuration
 * Runs RemotePACQueryTask  if it is not disabled by DISABLE_REMOTEPAC_QUERY configuration
 
 ## XnatSeriesWatcher 
@@ -51,7 +51,7 @@ Polls the PngGeneratorTaskQueue infinitely, executes the retrieved task to gener
 * [RTDICOMProcessingTask](#rtdicomprocessingtask)
 * [DSOMaskPNGGeneratorTask](#dsomaskpnggeneratortask)
 * [MultiFramePNGGeneratorTask](#multiframepnggeneratortask)  
-* [SingleFrameDICOMPngGeneratorTask](#singleframedicompnggeneratorTask)
+* [SingleFrameDICOMPngGeneratorTask](#singleframedicompnggeneratortask)
 
 [QueueAndWatcherManager](#queueandwatchermanager) maintains the PngGeneratorTaskQueue, and decides which task is required when [DicomSeriesWatcher](#dicomserieswatcher) adds dicom files to pipeline by calling addDICOMFileToPNGGeneratorPipeline.
 
@@ -59,6 +59,8 @@ Polls the PngGeneratorTaskQueue infinitely, executes the retrieved task to gener
 Checks if there are any sessions that has exceeded its life span (1 hour for now) in one minute intervals and expires it.
 
 Every 15 minutes, checks if the disk has enough space on the dcm4che root directory, epad DicomProxy directory, temp directory and mysql directory and posts an eventlog with a warning if any of the folders has less than `MIN_DISKSPACE` (500Mb for now) available.
+
+Once every day, runs EpadStatisticsTask to gather the statistics and send to epad-public instance if DISABLE_STATISTICS is not set to true in the configuration. 
 
 ## DicomSeriesProcessingStatusTracker
 Singleton class to keep track of all series in the pipeline. Each series has a [SeriesPipelineState](#seriespipelinestate) object describing its processing status.
@@ -91,12 +93,12 @@ Uses a matlab code to read the RTSTRUCT dicom file, creates a segmentation and a
 ## DSOMaskPNGGeneratorTask
 Generate the pngs using ImageIO. Uses SourceImage to get the frames as the segmentation objects are multiframe. It also generated the pngs for multi-segment DSOs, the pngs are named in the manner of `frameNumber_segmentNumber.png`
 If it fails to generate the pngs, it removes the series from the pipeline and updates the series status to ERROR.
-Creates an aim file for the dso. Checks if there are aims referencing to this dso...
+Creates an aim file for the dso. Checks if there are aims referencing to this dso and deletes the old aim file.
 It also updates the start index in the Aim file to point to the instance number segmentation objects start at.
 
-## MultiFrameDICOMPngGeneratorTask
-First tries creating the png using [Image IO library](PNG generation#imageio) and if that fails, uses PixelMed library to create the png. To handle floating point parametric maps, it also gets the pixel data using PixelMed and stored them in the database.
-If both ImageIO and PixelMed fails to create the png it updates the database setting both [PNGFileProcessingStatus](#pngfileprocessingstatus) and [SeriesProcessingStatus](#seriesprocessingstatus) to ERROR and creates an event log 
+## MultiFramePNGGeneratorTask
+First tries creating the png using [ImageJ library](https://imagej.nih.gov/ij/). If that is successful writes the png using [ImageIO](https://docs.oracle.com/javase/7/docs/api/javax/imageio/ImageIO.html); if that fails, uses [PixelMed library](http://www.pixelmed.com/dicomtoolkit.html) to create the png. To handle floating point parametric maps, it also gets the pixel data using PixelMed and stored them in the database.
+If both ImageJ and PixelMed fails to create the png it updates the database setting both [PNGFileProcessingStatus](#pngfileprocessingstatus) and [SeriesProcessingStatus](#seriesprocessingstatus) to ERROR and creates an event log 
 
 ## SingleFrameDICOMPngGeneratorTask
 First tries creating the png using [Dcm4Chee and image IO library](PNG generation#dcm4chee-and-imageio) and if that fails, uses PixelMed library to create the png. If that also fails updates the database setting both [PNGFileProcessingStatus](#pngfileprocessingstatus) and [SeriesProcessingStatus](#seriesprocessingstatus) to ERROR and creates an event log 
