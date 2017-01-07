@@ -1,6 +1,5 @@
 **Intro**
 * [[About ePAD]]
-* [[Who uses ePAD]]
 
 **Getting started**
 * [[Getting started]]
