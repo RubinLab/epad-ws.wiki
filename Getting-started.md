@@ -1,0 +1,2 @@
+ePAD is a web based tool which uses a back-end server to handle the background processes and persisting information. ePAD is available as a virtual server in two platforms: VMWare and Docker. You can install ePAD on your machine or on a server using one of these platforms. 
+Please see [ePAD installation documentation|https://epad.stanford.edu/documentation/installation] for information about downloading and installing ePAD.
