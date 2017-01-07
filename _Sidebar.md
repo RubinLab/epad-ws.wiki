@@ -24,4 +24,4 @@
 * [[Back-end plugins]]
 * [[Front-end plugins]]
 
-**[[FAQ]]**
+**[[FQA]]**
