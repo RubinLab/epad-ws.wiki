@@ -18,6 +18,7 @@
 * [[Configuring SSL in ePAD Server]]
 * [[Configuring your ePAD server]]
 * [[Configuring your ePAD UI]]
+* [[Increase disk space in the VM]]
 
 **Plugins**
 * [[Back-end plugins]]
