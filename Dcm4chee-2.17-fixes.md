@@ -4,8 +4,6 @@
 should be edited to change the second `moveSeriesToTrash` to `moveSeriesToTrash2()` (The one with series instance uids)
 here is the git diff
 
-@@ -398,7 +398,7 @@ about instances moved to trash. Must be activated for compliance with
-
    ` <operation impact="ACTION">`
 
        `<description>Move series to trash.`
@@ -24,3 +22,20 @@ here is the git diff
 
 2. `dcm4chee-patched0916.jar` and `dcm4che-patched.jar` should be downloaded and copied to `/home/pacs/dcm4chee-2.17.1-mysql/server/default/lib/`. The originals of these files, `dcm4chee.jar` and `dcm4che.jar`, should be removed from the folder
 (don’t forget to make copies of the originals just incase.)
+
+* For SUV calculation or pixel value retrieval to work you need to add the attributes below to `/home/pacs/dcm4chee-2.17.1-mysql/server/default/conf/dcm4chee-attribute-filter.xml`
+        `<attr tag="00180050"/> <!-- Slice Thickness -->`
+
+        `<!-- tags below added 2012-10-23 -->`
+
+        `<attr tag="00281053"/> <!-- Rescale Slope -->`
+
+        `<attr tag="00281052"/> <!-- Rescale Intercept -->`
+
+        `<attr tag="00281051"/> <!-- Window Width -->`
+
+        `<attr tag="00281050"/> <!-- Window Center -->`
+
+        `<attr tag="00280103"/> <!-- Pixel Representation -->`
+ 
+        `<attr tag="00280030"/> <!-- Pixel Spacing -->`
