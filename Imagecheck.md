@@ -1,2 +1,2 @@
 You can run imagecheck to regenerate the pngs for that specific series. First, you need to find the series UID either from Tags window or the search view and then open a new browser tab and open imagecheck url like this
-http://<your epad's url>:8080/epad/imagecheck/?seriesUID=<series UID>
+`http://<your epad's url>:8080/epad/imagecheck/?seriesUID=<series UID>`
