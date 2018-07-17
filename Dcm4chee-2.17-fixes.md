@@ -4,30 +4,21 @@
 should be edited to change the second `moveSeriesToTrash` to `moveSeriesToTrash2()` (The one with series instance uids)
 here is the git diff
 
-
 @@ -398,7 +398,7 @@ about instances moved to trash. Must be activated for compliance with
-
 
    ` <operation impact="ACTION">`
 
-
        `<description>Move series to trash.`
-
 
        `</description>`
 
-
 `-      <name>moveSeriesToTrash</name>`
-
 
 `+      <name>moveSeriesToTrash2</name>`
 
-
        `<parameter>`
 
-
          `<description>Series Instance UIDs</description>`
-
 
          `<name>iuids</name>`
 
