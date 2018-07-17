@@ -20,10 +20,10 @@ here is the git diff
 
          `<name>iuids</name>`
 
-2. [`dcm4chee-patched0916.jar`](/files/dcm4chee-patched0916.jar "Patched dcm4chee.jar") and [`dcm4che-patched.jar`](/files/dcm4che-patched.jar "Patched dcm4hee.jar") should be downloaded and copied to `/home/pacs/dcm4chee-2.17.1-mysql/server/default/lib/`. The originals of these files, `dcm4chee.jar` and `dcm4che.jar`, should be removed from the folder
+2. [`dcm4chee-patched0916.jar`](files/dcm4chee-patched0916.jar "Patched dcm4chee.jar") and [`dcm4che-patched.jar`](files/dcm4che-patched.jar "Patched dcm4hee.jar") should be downloaded and copied to `/home/pacs/dcm4chee-2.17.1-mysql/server/default/lib/`. The originals of these files, `dcm4chee.jar` and `dcm4che.jar`, should be removed from the folder
 (don’t forget to make copies of the originals just incase.)
 
-* For SUV calculation or pixel value retrieval to work you need to add the attributes below to `/home/pacs/dcm4chee-2.17.1-mysql/server/default/conf/dcm4chee-attribute-filter.xml`
+* For SUV calculation or pixel value retrieval to work you need to add the attributes below to `/home/pacs/dcm4chee-2.17.1-mysql/server/default/conf/dcm4chee-attribute-filter.xml`. A sample files is [here] (files/dcm4chee-attribute-filter.xml)
         
         `<attr tag="00180050"/> <!-- Slice Thickness -->`
 
