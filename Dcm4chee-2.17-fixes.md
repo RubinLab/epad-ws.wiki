@@ -1,4 +1,5 @@
 * **Series deletion issue:** 2.17 version of dcm4chee has issues with deleting a specific series with the scripts. We created a patch for this to run on epad servers. You need to follow the steps below to achieve the same.
+
   1. 
 `/home/pacs/dcm4chee-2.17.1-mysql/server/default/conf/xmdesc/dcm4chee-contentedit-xmbean.xml`
 should be edited to change the second `moveSeriesToTrash` to `moveSeriesToTrash2()` (The one with series instance uids)
