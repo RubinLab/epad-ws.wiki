@@ -19,16 +19,11 @@ here is the git diff
 
 * **Pixel Value Related issues:** For SUV calculation or pixel value retrieval to work you need to add the attributes below to `/home/pacs/dcm4chee-2.17.1-mysql/server/default/conf/dcm4chee-attribute-filter.xml`. A sample file is [here](files/dcm4chee-attribute-filter.xml "Sample attributes file")
         
-        `<attr tag="00180050"/> <!-- Slice Thickness -->`
-
-        `<attr tag="00281053"/> <!-- Rescale Slope -->`
-
-        `<attr tag="00281052"/> <!-- Rescale Intercept -->`
-
-        `<attr tag="00281051"/> <!-- Window Width -->`
-
-        `<attr tag="00281050"/> <!-- Window Center -->`
-
-        `<attr tag="00280103"/> <!-- Pixel Representation -->`
- 
-        `<attr tag="00280030"/> <!-- Pixel Spacing -->`
+```        <attr tag="00180050"/> <!-- Slice Thickness -->
+        <attr tag="00281053"/> <!-- Rescale Slope -->
+        <attr tag="00281052"/> <!-- Rescale Intercept -->
+        <attr tag="00281051"/> <!-- Window Width -->
+        <attr tag="00281050"/> <!-- Window Center -->
+        <attr tag="00280103"/> <!-- Pixel Representation -->
+        <attr tag="00280030"/> <!-- Pixel Spacing -->
+```
