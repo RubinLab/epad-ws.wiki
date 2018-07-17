@@ -24,9 +24,8 @@ here is the git diff
 (don’t forget to make copies of the originals just incase.)
 
 * For SUV calculation or pixel value retrieval to work you need to add the attributes below to `/home/pacs/dcm4chee-2.17.1-mysql/server/default/conf/dcm4chee-attribute-filter.xml`
+        
         `<attr tag="00180050"/> <!-- Slice Thickness -->`
-
-        `<!-- tags below added 2012-10-23 -->`
 
         `<attr tag="00281053"/> <!-- Rescale Slope -->`
 
